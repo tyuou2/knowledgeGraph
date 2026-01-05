@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/Knowledge.iml" filepath="$PROJECT_DIR$/Knowledge.iml" />
+      <module fileurl="file://$PROJECT_DIR$/vfronter.iml" filepath="$PROJECT_DIR$/vfronter.iml" />
+    </modules>
+  </component>
+</project>

@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.backer.mapper.AccountMapper">
+
+    <resultMap id="Base_Account_List" type="com.example.backer.entity.Account">
+        <id property="accountId" column="account_id"/>
+        <result property="username" column="username"/>
+        <result property="password" column="password"/>
+        <result property="email" column="email"/>
+        <result property="role" column="role"/>
+        <result property="accountNumber" column="account_number"/>
+        <result property="picture" column="picture"/>
+    </resultMap>
+
+    <sql id="Base_column">
+        account_id, username, password, email, role, account_number, picture
+    </sql>
+
+    <select id="getAllAccountByRole" resultMap="Base_Account_List">
+        select
+        <include refid="Base_column"/>
+        from account where role = #{role}
+    </select>
+
+    <select id="getCountByRole" resultType="java.lang.Integer">
+        select count(*) from account where role = #{role}
+    </select>
+
+    <select id="getAccountById" resultMap="Base_Account_List">
+        select
+        <include refid="Base_column"/>
+        from account where account_id = #{accountId}
+    </select>
+
+    <select id="getAccountByNumber" resultMap="Base_Account_List">
+        select
+        <include refid="Base_column"/>
+        from account where account_number = #{accountNumber}
+    </select>
+
+    <select id="getStudentByAdministrativeClass" resultMap="Base_Account_List">
+            SELECT <include refid="Base_column"/>
+            FROM account
+            <where>
+                <!-- 前两位 -->
+                <choose>
+                    <when test="year != null and year != ''">
+                        AND SUBSTRING(account_number, 1, 2) = #{year}
+                    </when>
+                    <otherwise>
+                        AND SUBSTRING(account_number, 1, 2) LIKE '__'
+                    </otherwise>
+                </choose>
+
+                <!-- 第3-6位 -->
+                <choose>
+                    <when test="major != null and major != ''">
+                        AND SUBSTRING(account_number, 3, 4) = #{major}
+                    </when>
+                    <otherwise>
+                        AND SUBSTRING(account_number, 3, 4) LIKE '____'
+                    </otherwise>
+                </choose>
+
+                <!-- 第7-8位 -->
+                <choose>
+                    <when test="classNumber != null and classNumber != ''">
+                        AND SUBSTRING(account_number, 7, 2) = #{classNumber}
+                    </when>
+                    <otherwise>
+                        AND SUBSTRING(account_number, 7, 2) LIKE '__'
+                    </otherwise>
+                </choose>
+
+                <!-- 最后两位始终模糊 -->
+                AND SUBSTRING(account_number, 9, 2) LIKE '__'
+                AND role = 2
+            </where>
+    </select>
+
+    <select id="getAccountByName" resultMap="Base_Account_List">
+        select
+        <include refid="Base_column"/>
+        from account where username like concat('%', #{username}, '%')  <!--username = #{username}-->
+    </select>
+
+    <select id="getAccountByRoleAndName" resultMap="Base_Account_List">
+        select
+        <include refid="Base_column"/>
+        from account where role = #{role} and username like concat('%', #{username}, '%')
+    </select>
+
+    <delete id="deleteAccountById">
+        delete from account where account_id = #{accountId}
+    </delete>
+
+    <insert id="addAccount">
+        insert ignore into account(username, password, email, role, account_number, picture)
+        values(#{username}, #{password}, #{email}, #{role}, #{accountNumber}, #{picture})
+    </insert>
+
+    <update id="updateAccount">
+        update account
+        set username = #{username}, password = #{password}, email = #{email}, role = #{role}, account_number = #{accountNumber}, picture = #{picture}
+        where account_id = #{accountId}
+    </update>
+
+    <select id="getAllClassByAccountId" resultType="java.lang.String">
+        SELECT c.classname
+        FROM class c
+        JOIN class_student cs ON c.class_id = cs.class_id
+        WHERE cs.student_id = #{accountId}
+    </select>
+</mapper>

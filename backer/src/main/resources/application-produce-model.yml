@@ -1,0 +1,96 @@
+server:
+  port: 8080
+  address: 0.0.0.0
+
+spring:
+  mvc:
+    async:
+      request-timeout: 0
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: your_mysql_password  # 请修改: MySQL 密码
+    url: jdbc:mysql://localhost:3306/knowledgeGraph
+  mail:
+    host: smtp.163.com
+    username: your_email@163.com   # 请修改: 发件人邮箱
+    password: your_email_password  # 请修改: 邮箱授权码
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+  security:
+    filter:
+      order: -100
+    jwt:
+      key: your_jwt_secret_key     # 请修改: JWT 密钥
+      expire: 7
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: your_redis_password # 请修改: Redis 密码
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  config-location: classpath:mybatis-config.xml
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+  group-configs:
+    - group: 'default'
+      paths-to-match: '/**'
+      packages-to-scan: com.example.backer.controller
+
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+
+pagehelper:
+  propertyName: propertyValue
+  reasonable: false
+  defaultCount: true
+
+minio:
+  endpoint: http://127.0.0.1:9005
+  accessKey: your_minio_access_key # 请修改: MinIO Access Key
+  secretKey: your_minio_secret_key # 请修改: MinIO Secret Key
+  bucket:
+    name: knowledgegraph
+ai:
+  provider: doubao
+  doubao:
+    api-key: your_doubao_api_key   # 请修改: 豆包大模型 API Key
+    api-url: https://ark.cn-beijing.volces.com/api/v3/chat/completions
+
+rmi:
+  server:
+    host: localhost
+    port: 1099
+neo4j:
+  uri: bolt://localhost:7687
+  username: neo4j                  # 请修改: Neo4j 用户名
+  password: your_neo4j_password    # 请修改: Neo4j 密码
+  database: neo4j                  # 请修改: Neo4j 数据库名称
+dify:
+  bots:
+    QueryBot:
+      url: http://127.0.0.1/v1/chat-messages
+      apiKey: your_querybot_api_key # 请修改: Dify QueryBot Key
+    GraphRAG:
+      url: http://127.0.0.1/v1/chat-messages
+      apiKey: your_graphrag_api_key # 请修改: Dify GraphRAG Key
